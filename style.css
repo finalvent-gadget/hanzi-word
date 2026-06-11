@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.app {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.app-header p {
+  margin: 0;
+  color: #666;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 700;
+  color: #555;
+}
+
+.card {
+  width: 100%;
+  min-height: 360px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transition: transform 0.45s ease;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 32px 24px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.12);
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #777;
+  letter-spacing: 0.04em;
+}
+
+.main-text {
+  font-size: clamp(34px, 7vw, 58px);
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.hint {
+  margin-top: 24px;
+  color: #888;
+  font-size: 14px;
+}
+
+.answer-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.answer-grid .full {
+  grid-column: 1 / -1;
+}
+
+.hanzi {
+  font-size: clamp(28px, 7vw, 52px);
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.meaning {
+  font-size: clamp(20px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+button {
+  font: inherit;
+}
+
+.actions button,
+#restartBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 20px;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ok {
+  background: #1f8f4d;
+  color: #fff;
+}
+
+.no {
+  background: #b83b35;
+  color: #fff;
+}
+
+#restartBtn {
+  background: #222;
+  color: #fff;
+  margin-top: 16px;
+}
+
+.result-text {
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.error {
+  color: #9b1c1c;
+  text-align: left;
+}
+
+@media (max-width: 520px) {
+  .app {
+    padding-top: 16px;
+  }
+
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .card,
+  .card-inner {
+    min-height: 330px;
+  }
+
+  .answer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .answer-grid .full {
+    grid-column: auto;
+  }
+}
