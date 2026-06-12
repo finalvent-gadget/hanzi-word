@@ -16,7 +16,6 @@ const els = {
   score: document.getElementById('score'),
   card: document.getElementById('card'),
   pinyin: document.getElementById('pinyin'),
-  speakerBtn: document.getElementById('speakerBtn'),
   answerPinyin: document.getElementById('answerPinyin'),
   simplified: document.getElementById('simplified'),
   traditional: document.getElementById('traditional'),
@@ -31,8 +30,6 @@ init();
 
 async function init() {
   try {
-    warmUpSpeechSynthesis();
-
     const response = await fetch(`${CSV_PATH}?v=${Date.now()}`);
     if (!response.ok) {
       throw new Error(`CSVを読み込めませんでした: ${response.status}`);
@@ -122,7 +119,6 @@ function normalizeRows(rows) {
 }
 
 function startTest() {
-  window.speechSynthesis?.cancel();
   quizCards = shuffle([...allCards]).slice(0, Math.min(QUESTIONS_PER_TEST, allCards.length));
   currentIndex = 0;
   okCount = 0;
@@ -140,56 +136,13 @@ function showCurrentCard() {
   els.okBtn.disabled = true;
   els.noBtn.disabled = true;
 
-  const pinyin = card.pinyin || '';
   els.progress.textContent = `${currentIndex + 1} / ${quizCards.length}`;
-  els.score.textContent = `OK: ${okCount}`;
-  els.pinyin.textContent = pinyin;
-  els.answerPinyin.textContent = pinyin;
+  els.score.textContent = `知っていた: ${okCount}`;
+  els.pinyin.textContent = card.pinyin;
+  els.answerPinyin.textContent = card.pinyin;
   els.simplified.textContent = card.simplified;
   els.traditional.textContent = card.traditional || card.simplified;
   els.japanese.textContent = card.japanese;
-}
-
-function warmUpSpeechSynthesis() {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-}
-
-function getChineseVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
-  return voices.find(voice => voice.lang === 'zh-CN')
-    || voices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('zh'))
-    || voices.find(voice => /chinese|mandarin|china|中文|普通话/i.test(voice.name))
-    || null;
-}
-
-function speakCurrentCard() {
-  const card = quizCards[currentIndex];
-  if (!card || !('speechSynthesis' in window)) {
-    alert('このブラウザでは読み上げ機能を利用できません。');
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  // 拼音を画面に表示し、読み上げは自然に発音されやすい簡体字を使います。
-  const text = card.simplified || card.traditional || card.pinyin;
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voice = getChineseVoice();
-  if (voice) utterance.voice = voice;
-  utterance.lang = voice?.lang || 'zh-CN';
-  utterance.rate = 0.82;
-  utterance.pitch = 1;
-
-  window.speechSynthesis.speak(utterance);
-}
-
-function handleSpeakerClick(event) {
-  event.preventDefault();
-  event.stopPropagation();
-  speakCurrentCard();
 }
 
 function flipCard() {
@@ -202,7 +155,6 @@ function flipCard() {
 
 function answer(isOk) {
   if (!flipped) return;
-  window.speechSynthesis?.cancel();
   if (isOk) okCount++;
 
   currentIndex++;
@@ -234,7 +186,6 @@ function shuffle(array) {
 }
 
 els.card.addEventListener('click', flipCard);
-els.speakerBtn.addEventListener('click', handleSpeakerClick);
 els.okBtn.addEventListener('click', () => answer(true));
 els.noBtn.addEventListener('click', () => answer(false));
 els.restartBtn.addEventListener('click', startTest);

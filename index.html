@@ -4,13 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>拼音フラッシュカード</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <main class="app">
     <header class="app-header">
+      <p class="eyebrow">Chinese Pinyin Flashcards</p>
       <h1>拼音フラッシュカード</h1>
-      <p>拼音を見て、意味と漢字を思い出してください。</p>
+      <p class="subtitle">拼音を見て、漢字と意味を思い出してください。</p>
     </header>
 
     <section id="loading" class="panel">
@@ -20,34 +21,31 @@
     <section id="quiz" class="quiz hidden" aria-live="polite">
       <div class="status-row">
         <span id="progress">1 / 10</span>
-        <span id="score">OK: 0</span>
+        <span id="score">知っていた: 0</span>
       </div>
 
       <div id="card" class="card" role="button" tabindex="0" aria-label="カードをめくる">
         <div class="card-inner">
           <div class="card-face card-front">
-            <button id="speakerBtn" class="speaker-btn" type="button" aria-label="発音を聞く">🔊</button>
             <div class="label">拼音</div>
             <div id="pinyin" class="main-text"></div>
             <div class="hint">クリックして答えを見る</div>
           </div>
+
           <div class="card-face card-back">
-            <div class="back-pinyin-block">
-              <div class="label">拼音</div>
+            <div class="answer-layout">
               <div id="answerPinyin" class="answer-pinyin"></div>
-            </div>
-            <div class="answer-grid">
-              <div>
-                <div class="label">簡体字</div>
-                <div id="simplified" class="hanzi"></div>
+
+              <div class="hanzi-block">
+                <div id="simplified" class="simplified"></div>
+                <div id="traditional" class="traditional"></div>
               </div>
-              <div>
-                <div class="label">繁体字</div>
-                <div id="traditional" class="hanzi"></div>
-              </div>
-              <div class="full">
-                <div class="label">日本語訳</div>
+
+              <div class="meaning-block">
+                <div class="meaning-label">日本語訳</div>
+                <div class="quote-mark">「</div>
                 <div id="japanese" class="meaning"></div>
+                <div class="quote-mark">」</div>
               </div>
             </div>
           </div>
@@ -55,12 +53,13 @@
       </div>
 
       <div class="actions">
-        <button id="okBtn" class="ok" type="button" disabled>OK</button>
-        <button id="noBtn" class="no" type="button" disabled>No</button>
+        <button id="noBtn" class="no" type="button" disabled>知らなかった</button>
+        <button id="okBtn" class="ok" type="button" disabled>知っていた</button>
       </div>
     </section>
 
     <section id="result" class="panel hidden">
+      <p class="eyebrow">Result</p>
       <h2>結果</h2>
       <p id="resultText" class="result-text"></p>
       <button id="restartBtn" type="button">新しいテストを始める</button>
@@ -69,6 +68,6 @@
     <section id="error" class="panel error hidden"></section>
   </main>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
