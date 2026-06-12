@@ -16,6 +16,8 @@ const els = {
   score: document.getElementById('score'),
   card: document.getElementById('card'),
   pinyin: document.getElementById('pinyin'),
+  speakerBtn: document.getElementById('speakerBtn'),
+  answerPinyin: document.getElementById('answerPinyin'),
   simplified: document.getElementById('simplified'),
   traditional: document.getElementById('traditional'),
   japanese: document.getElementById('japanese'),
@@ -134,9 +136,28 @@ function showCurrentCard() {
   els.progress.textContent = `${currentIndex + 1} / ${quizCards.length}`;
   els.score.textContent = `OK: ${okCount}`;
   els.pinyin.textContent = card.pinyin;
+  els.answerPinyin.textContent = card.pinyin;
   els.simplified.textContent = card.simplified;
   els.traditional.textContent = card.traditional || card.simplified;
   els.japanese.textContent = card.japanese;
+}
+
+function speakCurrentCard() {
+  const card = quizCards[currentIndex];
+  if (!card || !('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel();
+  const text = card.simplified || card.traditional || card.pinyin;
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'zh-CN';
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
+function handleSpeakerClick(event) {
+  event.stopPropagation();
+  speakCurrentCard();
 }
 
 function flipCard() {
@@ -180,6 +201,7 @@ function shuffle(array) {
 }
 
 els.card.addEventListener('click', flipCard);
+els.speakerBtn.addEventListener('click', handleSpeakerClick);
 els.okBtn.addEventListener('click', () => answer(true));
 els.noBtn.addEventListener('click', () => answer(false));
 els.restartBtn.addEventListener('click', startTest);

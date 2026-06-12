@@ -60,6 +60,12 @@ body {
   background: transparent;
   cursor: pointer;
   perspective: 1200px;
+  outline: none;
+}
+
+.card:focus-visible .card-face {
+  outline: 3px solid #222;
+  outline-offset: 4px;
 }
 
 .card-inner {
@@ -113,6 +119,18 @@ body {
   font-size: 14px;
 }
 
+.back-pinyin-block {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.answer-pinyin {
+  font-size: clamp(22px, 5vw, 36px);
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
 .answer-grid {
   width: 100%;
   display: grid;
@@ -146,6 +164,27 @@ body {
 
 button {
   font: inherit;
+}
+
+.speaker-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.speaker-btn:active {
+  transform: translateY(1px);
 }
 
 .actions button,

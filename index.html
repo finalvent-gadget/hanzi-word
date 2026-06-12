@@ -23,14 +23,19 @@
         <span id="score">OK: 0</span>
       </div>
 
-      <button id="card" class="card" type="button" aria-label="カードをめくる">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="カードをめくる">
         <div class="card-inner">
           <div class="card-face card-front">
+            <button id="speakerBtn" class="speaker-btn" type="button" aria-label="発音を聞く">🔊</button>
             <div class="label">拼音</div>
             <div id="pinyin" class="main-text"></div>
             <div class="hint">クリックして答えを見る</div>
           </div>
           <div class="card-face card-back">
+            <div class="back-pinyin-block">
+              <div class="label">拼音</div>
+              <div id="answerPinyin" class="answer-pinyin"></div>
+            </div>
             <div class="answer-grid">
               <div>
                 <div class="label">簡体字</div>
@@ -47,7 +52,7 @@
             </div>
           </div>
         </div>
-      </button>
+      </div>
 
       <div class="actions">
         <button id="okBtn" class="ok" type="button" disabled>OK</button>
