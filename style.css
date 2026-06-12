@@ -178,6 +178,8 @@ button {
   color: #fff;
   font-size: 24px;
   cursor: pointer;
+  z-index: 10;
+  touch-action: manipulation;
   display: grid;
   place-items: center;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
